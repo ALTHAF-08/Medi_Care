@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+    <title>Login Page</title>
+    <style>
+        /* small local tweaks for the login container */
+        .login-container .admin-btn {
+            background: #1eeea9; /* light green */
+            color: #ffffff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: block;
+            width: 60%;
+            margin: 14px auto 0;
+            font-size: 1rem;
+        }
+
+        /* ensure the admin button stays visually inside the box on small screens */
+        .login-container { position: relative; }
+    </style>
+    </head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <button type="submit">Login</button>
+            <div style="text-align:center; margin-top:16px;">
+                <a href="#" style="color:#000000; text-decoration:none; font-size:15px;">Forgot password?</a>
+            
+        </form>
+        {% if error %}
+            <p style="color:red">{{error}}</p>
+        {% endif %}
+        <script>
+            document.getElementById('adminLoginBtn').addEventListener('click', function() {
+                // navigate to admin page (relative path)
+                window.location.href = '../.vscode/admin.html';
+            });
+        </script>
+    </div>
+</body>
+</html>

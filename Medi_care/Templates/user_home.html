@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Medication Schedule</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #e0f7fa 0%, #b3e5fc 100%); }
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin: 40px auto;
+            background: #fff;
+            box-shadow: 0 0 10px #ccc;
+        }
+        th, td {
+            border: 1px solid #bbb;
+            padding: 12px 16px;
+            text-align: center;
+        }
+        th:nth-child(2), td:nth-child(2) {
+            width: 60%;
+        }
+        th:nth-child(3), td:nth-child(3) {
+            width: 20%;
+        }
+        th {
+            background: #00bcd4;
+            color: #fff;
+        }
+        tr:nth-child(even) { background: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div style="text-align:left; margin:24px 0 0 40px; font-size:18px; color:#333; font-weight:bold;">
+        Patient Login ID: <span id="patientId">{{user.username}}</span>
+    </div>
+    <div style="width: 60%; margin: 24px auto 0 auto; background: rgba(255,255,255,0.85); border-radius: 8px; box-shadow: 0 0 8px #b3e5fc; padding: 18px 32px 18px 32px; font-size: 17px; color: #222; display: flex; justify-content: space-between; align-items: flex-start;">
+        <div style="min-width:180px; margin-left:80px; text-align:left;">
+            <div><strong>Name:</strong> <span id="patientName">{{user.username}}</span></div>
+            <div><strong>Age:</strong> <span id="patientAge">{{user.age}}</span></div>
+        </div>
+        <div style="min-width:180px; margin-right:80px; text-align:left;">
+            <div><strong>Blood Group:</strong> <span id="patientBlood">{{user.blood}}</span></div>
+            <div><strong>Gender:</strong> <span id="patientGender">{{user.gender}}</span></div>
+        </div>
+    </div>
+    <h2 style="text-align:center;">Medication Schedule</h2>
+    <table>
+        <tr>
+            <th>Sl. No</th>
+            <th>Medication Name</th>
+            <th>After Food or Before Food</th>
+        </tr>
+        {% for m in medicine %}
+        <tr>
+            <td>{{m.sino}}</td>
+            <td>{{m.medicine_name}}</td>
+            <td>{{m.food_time}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <script>
+    // Fetch patient details from backend (replace URL with your API endpoint)
+    const patientId = document.getElementById('patientId').textContent;
+    fetch(`/get_patient_details?patient_id=${encodeURIComponent(patientId)}`)
+        .then(response => response.json())
+        .then(details => {
+            document.getElementById('patientName').textContent = details.name;
+            document.getElementById('patientAge').textContent = details.age;
+            document.getElementById('patientBlood').textContent = details.blood_group;
+            document.getElementById('patientGender').textContent = details.gender;
+        })
+        .catch(err => {
+            console.error('Error fetching patient details:', err);
+        });
+
+    // Fetch medicine details from backend (replace URL with your API endpoint)
+    fetch(`/get_medicine?patient_id=${encodeURIComponent(patientId)}`)
+        .then(response => response.json())
+        .then(data => {
+            const table = document.querySelector('table');
+            data.forEach((row, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${idx + 1}</td>
+                    <td>${row.medication_name}</td>
+                    <td>${row.food_time}</td>
+                `;
+                table.appendChild(tr);
+            });
+        })
+        .catch(err => {
+            console.error('Error fetching medicine data:', err);
+        });
+    </script>
+    </table>
+</body>
+</html>

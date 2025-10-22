@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin - Add Patient Medicine Details</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #e0f7fa 0%, #b3e5fc 100%); }
+        .container {
+            width: 400px; margin: 60px auto; background: rgba(255,255,255,0.85); padding: 30px;
+            border-radius: 8px; box-shadow: 0 0 10px #ccc;
+        }
+        label { display: block; margin-top: 12px; }
+        input, select { width: 100%; padding: 8px; margin-top: 4px; }
+        button { margin-top: 18px; padding: 10px 20px; background: #00bcd4; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Add Patient Medicine Details</h2>
+        <form method="POST" >
+            {% csrf_token %}
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+           
+
+            <label for="blood">Blood Group:</label>
+            <input type="text" id="blood" name="blood" required>
+
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" min="0" required>
+
+             <button id="submitBtn" type="submit" style="padding:10px 16px; background:#00bcd4; color:#fff; border:none; border-radius:6px; cursor:pointer;">Next</button>
+        </form>
+
+        
+
+        <script>
+            var usernameInput = document.getElementById('username');
+            var nextBtn = document.getElementById('nextBtn');
+
+            function showUsernameMessage() {
+                // remove existing message if any
+                var existing = document.getElementById('userMsg');
+                if (existing) existing.remove();
+
+                var msg = document.createElement('div');
+                msg.id = 'userMsg';
+                msg.style.color = 'red';
+                msg.style.marginTop = '6px';
+                msg.style.fontSize = '0.95em';
+                msg.textContent = 'Please enter Username before proceeding.';
+
+                // insert message right after the username input
+                usernameInput.insertAdjacentElement('afterend', msg);
+            }
+
+            // remove message when user starts typing
+            usernameInput.addEventListener('input', function() {
+                var existing = document.getElementById('userMsg');
+                if (existing) existing.remove();
+            });
+
+            nextBtn.addEventListener('click', function() {
+                var username = usernameInput.value.trim();
+                if (!username) {
+                    showUsernameMessage();
+                    usernameInput.focus();
+                    return; // stop navigation
+                }
+
+                // navigate to admin_medicine.html carrying username as query param
+               
+            });
+        </script>
+    </div>
+</body>
+</html>
